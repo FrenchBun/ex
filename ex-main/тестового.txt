@@ -1,0 +1,63 @@
+SQL-запрос для добавления тестового пользователя
+sql
+-- Добавляем пользователя (пароль: user123)
+INSERT INTO `users` (`fio`, `birthdate`, `phone`, `email`, `login`, `pass`) VALUES
+('Тестовый Пользователь', '1995-03-20', '+79123456789', 'test@test.ru', 'testuser', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+⚠️ Хеш пароля $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi = user123
+
+
+
+
+
+
+
+
+
+
+
+1. ER-диаграмма
+Текстовое описание связей:
+text
+┌─────────────────┐         ┌─────────────────┐
+│     users       │         │     orders      │
+├─────────────────┤         ├─────────────────┤
+│ id (PK)               │◄──────│ user_id (FK)    │
+│ fio             	│         │ id (PK)         │
+│ birthdate       	│         │ transport       │
+│ phone           	│         │ date            │
+│ email           	│         │ pay             │
+│ login (UNIQUE)  	│         │ status          │
+│ pass          	│         │ review          │
+└─────────────────┘         └─────────────────┘
+
+Связь: один пользователь (users) → много заявок (orders)
+Тип: 1 : N
+Код для визуализации (PlantUML):
+plantuml
+@startuml
+!theme plain
+
+entity "users" {
+  * id : INTEGER <<PK>>
+  --
+  * fio : VARCHAR(255)
+  * birthdate : DATE
+  * phone : VARCHAR(50)
+  * email : VARCHAR(255)
+  * login : VARCHAR(50) <<UNIQUE>>
+  * pass : VARCHAR(255)
+}
+
+entity "orders" {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * transport : VARCHAR(100)
+  * date : DATE
+  * pay : VARCHAR(50)
+  * status : VARCHAR(50)
+  * review : TEXT
+}
+
+users ||--o{ orders : "имеет"
+@enduml
